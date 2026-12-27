@@ -1,17 +1,29 @@
-# DIRECTV Perú EPG
+# DIRECTV EPG
 
-Guía electrónica de programación (EPG) independiente para DIRECTV Perú, basada exclusivamente en la extracción de DIRECTV Perú que utiliza el repositorio `ottlat/pe`.
+Guía electrónica de programación (EPG) consolidada para DIRECTV Latinoamérica.
+
+## Fuentes incluidas
+
+- DIRECTV Perú
+- DIRECTV Colombia
+- DIRECTV Ecuador
+- DIRECTV Chile
+- DIRECTV Argentina
+- DIRECTV Uruguay
+
+Este repositorio es independiente.
 
 ## Salida
 
 - `epg.xml`: guía en formato XMLTV.
 - `epg.xml.gz`: versión comprimida para reproductores IPTV.
-- `validation.json`: resumen de la generación y validaciones.
+
+## Guía EPG
+
+El link de la guía EPG, es de uso exclusivo del autor.
 
 ## Funcionamiento
 
-La programación se recopila desde la guía de DIRECTV Perú para una ventana aproximada de tres días. Los identificadores de canal usan el prefijo `directv.pe.` y las marcas de tiempo XMLTV se expresan en UTC.
+Consulta los catálogos y horarios de las seis fuentes DIRECTV, conserva identificadores diferenciados por país y normaliza las marcas de tiempo a UTC (`+0000`). La validación registra el resumen de canales, programas, duplicados y solapamientos.
 
-La automatización se ejecuta cada tres horas y publica los archivos en la rama `gh-pages`.
-
-Este repositorio es independiente de `ottlat/pe`; no modifica ni depende de sus archivos de salida.
+La actualización automática se ejecuta cada tres horas. La disponibilidad y cobertura dependen de las fuentes de origen.
