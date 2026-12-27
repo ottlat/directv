@@ -54,7 +54,7 @@ async function withFallback(code, country, fresh, error) {
   if (fresh?.channels?.length && fresh?.programmes?.length) {
     return {
       channels: fresh.channels, programmes: fresh.programmes,
-      report: { ...fresh.report, ok: true, status: "actualizado", sourceOk: true, usedFallback: false }
+      report: { country, code, ...(fresh.report || {}), ok: true, status: "actualizado", sourceOk: true, usedFallback: false, channels: fresh.channels.length, programmes: fresh.programmes.length }
     };
   }
   const previous = await previousCountry(code);
@@ -97,16 +97,16 @@ for (const p of programmes) {
 uniqueProgrammes.sort((a,b)=>a.start.localeCompare(b.start)||a.channel.localeCompare(b.channel));
 
 const channelXml = channels.map(c =>
-  '  <channel id="' + escXml(c.id) + '">\\n' +
-  '    <display-name>' + escXml(c.name) + '</display-name>\\n' +
-  (c.number ? '    <display-name>' + escXml(c.number) + '</display-name>\\n' : "") +
-  (c.icon ? '    <icon src="' + escXml(c.icon) + '" />\\n' : "") + '  </channel>'
-).join("\\n");
+  '  <channel id="' + escXml(c.id) + '">\n' +
+  '    <display-name>' + escXml(c.name) + '</display-name>\n' +
+  (c.number ? '    <display-name>' + escXml(c.number) + '</display-name>\n' : "") +
+  (c.icon ? '    <icon src="' + escXml(c.icon) + '" />\n' : "") + '  </channel>'
+).join("\n");
 const programmeXml = uniqueProgrammes.map(p =>
-  '  <programme start="' + p.start + '" stop="' + p.stop + '" channel="' + escXml(p.channel) + '">\\n' +
-  '    <title lang="es">' + escXml(p.title) + '</title>\\n' +
-  (p.desc ? '    <desc lang="es">' + escXml(p.desc) + '</desc>\\n' : "") + '  </programme>'
-).join("\\n");
+  '  <programme start="' + p.start + '" stop="' + p.stop + '" channel="' + escXml(p.channel) + '">\n' +
+  '    <title lang="es">' + escXml(p.title) + '</title>\n' +
+  (p.desc ? '    <desc lang="es">' + escXml(p.desc) + '</desc>\n' : "") + '  </programme>'
+).join("\n");
 
 const byChannel = new Map();
 for (const p of uniqueProgrammes) { if(!byChannel.has(p.channel)) byChannel.set(p.channel,[]); byChannel.get(p.channel).push(p); }
@@ -116,9 +116,9 @@ for(const entries of byChannel.values()) {
   let furthest=null;
   for(const p of entries) { if(furthest&&p.start<furthest.stop) overlaps++; if(!furthest||p.stop>furthest.stop) furthest=p; }
 }
-const xml='<?xml version="1.0" encoding="UTF-8"?>\\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\\n'+
-  '<tv generator-info-name="ottlat/directv" generator-info-url="https://github.com/ottlat/directv">\\n'+
-  channelXml+"\\n"+programmeXml+"\\n</tv>\\n";
+const xml='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n'+
+  '<tv generator-info-name="ottlat/directv" generator-info-url="https://github.com/ottlat/directv">\n'+
+  channelXml+"\n"+programmeXml+"\n</tv>\n";
 const report={
   generatedAt,source:"DIRECTV Latinoamérica",countries:countryReports,
   windowDays:3,channels:channels.length,programmes:uniqueProgrammes.length,
