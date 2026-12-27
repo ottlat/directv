@@ -1,0 +1,41 @@
+name: Build DIRECTV six-country preview
+on:
+  push:
+    branches: [directv-multicountry-test]
+    paths:
+      - "scripts/directv.js"
+      - "scripts/directv_multicountry.js"
+      - "scripts/build_epg.js"
+      - "package.json"
+      - ".github/workflows/build-multicountry-preview.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build consolidated XMLTV (no publication)
+        run: npm run build
+      - name: Show validation report
+        if: always()
+        run: |
+          if [ -f dist/validation.json ]; then
+            cat dist/validation.json
+            cat dist/validation.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No se generó validation.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload preview files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: directv-six-country-preview
+          path: dist/
+          if-no-files-found: warn
+          retention-days: 7
