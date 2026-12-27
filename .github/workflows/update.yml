@@ -19,11 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Recuperar última guía publicada
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: previous
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Build XMLTV
         run: npm run build
+        env:
+          PREVIOUS_EPG: previous/epg.xml
       - name: Upload build report
         if: always()
         uses: actions/upload-artifact@v4
