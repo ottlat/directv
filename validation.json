@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2027-01-02T06:21:48.431Z",
+  "source": "DIRECTV Latinoamérica",
+  "countries": [
+    {
+      "country": "Perú",
+      "code": "pe",
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false,
+      "channels": 363,
+      "programmes": 27867
+    },
+    {
+      "country": "Colombia",
+      "code": "co",
+      "zone": "America/Bogota",
+      "channels": 369,
+      "programmes": 30009,
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false
+    },
+    {
+      "country": "Ecuador",
+      "code": "ec",
+      "zone": "America/Guayaquil",
+      "channels": 348,
+      "programmes": 27715,
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false
+    },
+    {
+      "country": "Chile",
+      "code": "cl",
+      "zone": "America/Santiago",
+      "channels": 369,
+      "programmes": 28433,
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false
+    },
+    {
+      "country": "Argentina",
+      "code": "ar",
+      "zone": "America/Argentina/Buenos_Aires",
+      "channels": 400,
+      "programmes": 29580,
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false
+    },
+    {
+      "country": "Uruguay",
+      "code": "uy",
+      "zone": "America/Montevideo",
+      "channels": 619,
+      "programmes": 45009,
+      "ok": true,
+      "status": "actualizado",
+      "sourceOk": true,
+      "usedFallback": false
+    }
+  ],
+  "windowDays": 3,
+  "channels": 2468,
+  "programmes": 188613,
+  "duplicatesRemoved": 0,
+  "overlappingProgrammes": 0,
+  "publicationReady": true
+}
